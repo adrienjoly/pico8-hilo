@@ -39,9 +39,9 @@ function update_state()
   sel_y=-1
   -- pick new card or last card
   if last_card then
-    hint="draw new card: ❎, use last: 🅾️"
+   hint="draw new card: ❎, use last: 🅾️"
   else
-    hint="draw new card: ❎"
+   hint="draw new card: ❎"
   end
   if btnp(❎) then
    new_card=draw_from_deck()
@@ -51,7 +51,7 @@ function update_state()
   end
  elseif state=="drewnewcard" then
 	 assert(new_card)
-   hint="select: ⬅️➡️⬆️⬇️❎, discard: 🅾️"
+  hint="select: ⬅️➡️⬆️⬇️❎, discard: 🅾️"
 	 -- select card in grid, to replace
 	 select_card() -- updates sel_x, sel_y
 	 if btnp(❎) then
@@ -65,7 +65,7 @@ function update_state()
 	 end
 	elseif state=="discardednewcard" then
 	 assert(not new_card)
-   hint="select: ⬅️➡️⬆️⬇️❎"
+  hint="select: ⬅️➡️⬆️⬇️❎"
 	 -- select card in grid, to reveal
 	 local selected_card=select_card() -- updates sel_x, sel_y
 	 if btnp(❎) and not selected_card.visible then
@@ -74,7 +74,7 @@ function update_state()
 	 end	
  elseif state=="selectedlastcard" then
 	 assert(last_card)
-   hint="select: ⬅️➡️⬆️⬇️❎, cancel: 🅾️"
+  hint="select: ⬅️➡️⬆️⬇️❎, cancel: 🅾️"
 	 -- select card in grid, to replace
 	 select_card() -- updates sel_x, sel_y
 	 if btnp(🅾️) then
@@ -86,9 +86,7 @@ function update_state()
 	elseif state=="player2" then
 	 -- computer/ai's turn
 	 -- dumb implem:
-	 -- d1. draw
 	 local new_card=draw_from_deck()
-	 -- d2. replace first card in grid
 	 local grid_card=pick_first_hidden(grids[2])
   if not grid_card then
    return "endofgame"
@@ -235,16 +233,16 @@ end
 
 function select_card()
  if sel_x==-1 or sel_y==-1 then
-   sel_x=1
-   sel_y=1
-  end
-  local last_row = #grids[1]
-  local last_col = #grids[1][1]
-	 if btnp(0) then sel_x=max(sel_x - 1, 1) end        -- left
-	 if btnp(1) then sel_x=min(sel_x + 1, last_col) end -- right
-	 if btnp(2) then sel_y=max(sel_y - 1, 1) end        -- up
-	 if btnp(3) then sel_y=min(sel_y + 1, last_row) end -- down
-   return grids[1][sel_y][sel_x]
+  sel_x=1
+  sel_y=1
+ end
+ local last_row = #grids[1]
+ local last_col = #grids[1][1]
+ if btnp(0) then sel_x=max(sel_x - 1, 1) end        -- left
+ if btnp(1) then sel_x=min(sel_x + 1, last_col) end -- right
+ if btnp(2) then sel_y=max(sel_y - 1, 1) end        -- up
+ if btnp(3) then sel_y=min(sel_y + 1, last_row) end -- down
+ return grids[1][sel_y][sel_x]
 end
 
 function generate_random_deck()
@@ -288,7 +286,7 @@ function generate_grid()
    }
    -- todo: let the player pick which cards to reveal
    if (x==1 and y==1) or (x==3 and y==3) then
-     cell.visible=true
+    cell.visible=true
    end
    grid[y][x]=cell
   end
@@ -319,9 +317,9 @@ function render_grid(player,sel_x,sel_y)
 
    -- highlight selection
    if not selected then
-       rectfill(gx-2,gy-2,gx+card_width-1,gy+card_height-1,color)
+    rectfill(gx-2,gy-2,gx+card_width-1,gy+card_height-1,color)
    else
-       rect(gx-2,gy-2,gx+card_width-1,gy+card_height-1,color)
+    rect(gx-2,gy-2,gx+card_width-1,gy+card_height-1,color)
    end
 
    -- draw number
