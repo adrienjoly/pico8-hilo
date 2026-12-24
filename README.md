@@ -37,6 +37,7 @@ After cloning this repository locally:
     ```sh
     $ ln -sfv "$PWD/hilo.p8" "$HOME/Library/Application Support/pico-8/carts"
     ```
+- To generate a new .P8.PNG cartridge, capture an in-game screenshot using CTRL-7, then save it using the `SAVE HILO.P8.PNG` command.
 
 ## Reference documentation
 
