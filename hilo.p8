@@ -231,16 +231,15 @@ function _draw()
 	render_grid(1, sel_x, sel_y, state!="player2")
 	render_grid(2, -1, -1, state=="player2")
 	if last_card then
-	 print("last card: ",0,80,5)
-	 print("\#"..hex[last_card.color+1]..last_card.number,44,80,0)
+	 print("last card: ",0,84,5)
+	 print("\#"..hex[last_card.color+1]..last_card.number,44,84,0)
  end
 	if state=="player1" then
-  print("your turn!",0,100,6)
 	elseif state=="drewnewcard" then
-  print("new card: ",0,100,6)
-  print("\#"..hex[new_card.color+1]..new_card.number,40,100,0)
+  print("new card: ",0,92,6)
+  print("\#"..hex[new_card.color+1]..new_card.number,40,92,0)
 	elseif state=="discardednewcard" then
-  print("select a card to reveal",0,100,6)
+  print("select a card to reveal",0,92,6)
 	end
  print(hint,0,110,6)
 end
