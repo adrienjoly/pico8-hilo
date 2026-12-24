@@ -4,6 +4,7 @@ version 30
 __lua__
 
 -- github.com/adrienjoly/pico8-hilo
+hex="0123456789abcdef"
 colors={10,11,3,13,9,8,14,2}
 numbers={-1,0,1,2,3,4,5,6,7,8,9,10,11}
 
@@ -217,14 +218,14 @@ function _draw()
 	render_grid(2,-1,-1)
 	if last_card then
 	 print("last card: ",0,80,5)
-	 print(last_card.number,40,80,last_card.color)
+	 print("\#"..hex[last_card.color+1]..last_card.number,44,80,0)
  end
 	print("state: "..state,0,90,5)  
   if state=="player1" then
     print("your turn!",0,100,6)
 	elseif state=="drewnewcard" then
     print("new card: ",0,100,6)
-    print(new_card.number,40,100,new_card.color)
+    print("\#"..hex[new_card.color+1]..new_card.number,40,100,0)
 	elseif state=="discardednewcard" then
     print("select a card to reveal",0,100,6)
 	end
