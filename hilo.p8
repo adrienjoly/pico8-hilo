@@ -21,7 +21,10 @@ end
 function _update()
  printh("state before: "..state)
  check_hilos()
- if state=="player1" then
+ if state=="endofgame" then
+  hint="game over"
+  stop("game over")
+ elseif state=="player1" then
   -- pick new card or last card
   if last_card then
     hint="draw new card: ❎, use last: 🅾️"
