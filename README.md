@@ -34,6 +34,7 @@ stateDiagram-v2
     ```sh
     $ /Applications/PICO-8.app/Contents/MacOS/pico8 -root_path "$PWD" -run "$PWD/hilo.p8"
     ```
+- While testing the game in PICO-8, press CTRL-R to reload it after making changes.
 
 ## Reference documentation
 
