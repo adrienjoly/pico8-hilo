@@ -114,7 +114,7 @@ function check_hilos_for(grid)
  end
  -- check vertical hilos
  if #grid==3 then
-  for x=1,3 do
+  for x=1,#grid[1] do
    local col={grid[1][x],grid[2][x],grid[3][x]}
    if are_same_color(col) then
     printh("found vertical hilo: "..col[1].color)
