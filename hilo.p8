@@ -97,6 +97,7 @@ function check_hilos_for(grid)
  if #grid[1]==3 then
   for row in all(grid) do
    if are_same_color(row) then
+    printh("found horizontal hilo: "..row[1].color)
     dispose_cards(row)
     del(grid,row)
     return check_hilos_for(grid)
@@ -108,6 +109,7 @@ function check_hilos_for(grid)
   for x=1,3 do
    local col={grid[1][x],grid[2][x],grid[3][x]}
    if are_same_color(col) then
+    printh("found vertical hilo: "..col[1].color)
     dispose_cards(col)
     deli(grid[1],x)
     deli(grid[2],x)
@@ -121,21 +123,24 @@ function check_hilos_for(grid)
   -- 1. top-left to bottom-right
   local diag={grid[1][1],grid[2][2],grid[3][3]}
   if are_same_color(diag) then
+   printh("found diagonal hilo: "..diag[1].color)
    dispose_cards(diag)
    deli(grid[1],1)
    deli(grid[2],2)
    deli(grid[3],3)
    -- todo: allow vertical merge instead of horizontal
-   return
+   return check_hilos_for(grid)
   end
   -- 2. bottom-left to top-right
   diag={grid[3][1],grid[2][2],grid[1][3]}
   if are_same_color(diag) then
+   printh("found diagonal hilo: "..diag[1].color)
    dispose_cards(diag)
    deli(grid[3],1)
    deli(grid[2],2)
    deli(grid[1],3)
    -- todo: allow vertical merge instead of horizontal
+   return check_hilos_for(grid)
   end
  end
 end
