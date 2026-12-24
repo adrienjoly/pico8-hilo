@@ -7,7 +7,8 @@
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Player1
+    [*] --> Title
+    Title --> Player1
     Player1 --> SelectedLastCard: use card from last turn
     SelectedLastCard --> Player1: undo
     SelectedLastCard --> Player2: replace a card on grid

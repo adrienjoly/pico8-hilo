@@ -11,7 +11,7 @@ numbers={-1,0,1,2,3,4,5,6,7,8,9,10,11}
 function _init()
  deck=generate_random_deck()
  grids={generate_grid(),generate_grid()}
- state="player1"
+ state="title"
  hint=""
  last_card=nil
  new_card=nil
@@ -23,6 +23,18 @@ end
 
 function _draw()
  cls(0)
+ if state=="title" then
+  print("hilo",55,10,6)
+  print("eilif svensson & knut stromfors",2,20,5)
+  print("pico-8 version by adrien joly",5,30,5)
+  print("rules",54,45,6)
+  print("* player with lowest sum wins",2,55,5)
+  print("* line of same color vanishes",2,65,5)
+  print("* next player can use last card,",2,75,5)
+  print("  draw new card, or reveal card",2,85,5)
+  print("press ❎ to start",30,110,6)
+  return
+ end
 	render_grid(1, sel_x, sel_y, state!="player2")
 	render_grid(2, -1, -1, state=="player2")
 	if scores then
@@ -33,8 +45,10 @@ function _draw()
  end
 	if state=="player1" then
 	elseif state=="drewnewcard" then
-  print("new card: ",0,92,6)
-  print("\#"..hex[new_card.color+1]..new_card.number,40,92,0)
+  print("put new card: ",0,92,6)
+  print("\#"..hex[new_card.color+1]..new_card.number,55,92,0)
+	elseif state=="selectedlastcard" then
+  print("put last card",0,92,6)
 	elseif state=="discardednewcard" then
   print("select a card to reveal",0,92,6)
 	end
@@ -48,7 +62,13 @@ function _update()
 end
 
 function update_state()
- if state=="endofgame" then
+ if state=="title" then
+  if btnp(❎) then
+   state="player1"
+  elseif btnp(🅾️) then
+   stop("bye bye!")
+  end
+ elseif state=="endofgame" then
   local score1 = count_score(grids[1])
   local score2 = count_score(grids[2])
   scores="player 1: "..score1.." player 2: "..score2
