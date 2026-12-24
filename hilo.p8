@@ -11,6 +11,7 @@ function _init()
  deck=generate_random_deck()
  grids={generate_grid(),generate_grid()}
  state="player1"
+ hint=""
  last_card=draw_from_deck()
  new_card=nil
  sel_x=1
@@ -182,24 +183,31 @@ function _draw()
 	 print("last card: ",0,80,5)
 	 print(last_card.number,40,80,last_card.color)
  end
-	print("state: "..state,0,90,5)
+	print("state: "..state,0,90,5)  
+  if state=="player1" then
+    print("your turn!",0,100,6)
+	elseif state=="drewnewcard" then
+    print("new card: ",0,100,6)
+    print(new_card.number,40,100,new_card.color)
+	elseif state=="discardednewcard" then
+    print("select a card to reveal",0,100,6)
+	end
+
 	if state=="player1" then
-	 print("your turn!",0,100,6)
 	 if last_card then
-	  print("draw new card: ❎, use last: 🅾️",0,110,6)
+	  hint="draw new card: ❎, use last: 🅾️"
 	 else
-	  print("draw new card: ❎",0,110,6)
+	  hint="draw new card: ❎"
 	 end
 	elseif state=="drewnewcard" then
-	 print("new card: ",0,100,6)
-	 print(new_card.number,40,100,new_card.color)
-	 print("select: ⬅️➡️⬆️⬇️🅾️, discard: ❎",0,110,6)
+	 hint="select: ⬅️➡️⬆️⬇️🅾️, discard: ❎"
 	elseif state=="discardednewcard" then
-	 print("select a card to reveal",0,100,6)
-	 print("select: ⬅️➡️⬆️⬇️🅾️",0,110,6)
+	 hint="select: ⬅️➡️⬆️⬇️🅾️"
 	elseif state=="selectedlastcard" then
-	 print("select: ⬅️➡️⬆️⬇️🅾️, cancel: ❎",0,110,6)
+	 hint="select: ⬅️➡️⬆️⬇️🅾️, cancel: ❎"
 	end
+  print(hint,0,110,6)
+
 end
 
 function selection_in_grid()
