@@ -15,8 +15,8 @@ function _init()
  hint=""
  last_card=draw_from_deck() -- todo: on 1st turn, there is no last_card
  new_card=nil
- sel_x=1 -- set by select_card()
- sel_y=1 -- set by select_card()
+ sel_x=-1 -- set by select_card()
+ sel_y=-1 -- set by select_card()
 end
 
 function _update()
@@ -35,6 +35,8 @@ function update_state()
   hint="game over"
   stop("game over")
  elseif state=="player1" then
+  sel_x=-1
+  sel_y=-1
   -- pick new card or last card
   if last_card then
     hint="draw new card: ❎, use last: 🅾️"
@@ -233,6 +235,10 @@ function _draw()
 end
 
 function select_card()
+ if sel_x==-1 or sel_y==-1 then
+   sel_x=1
+   sel_y=1
+  end
   local last_row = #grids[1]
   local last_col = #grids[1][1]
 	 if btnp(0) then sel_x=max(sel_x - 1, 1) end        -- left
