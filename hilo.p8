@@ -222,16 +222,15 @@ function _draw()
 	 print("last card: ",0,80,5)
 	 print("\#"..hex[last_card.color+1]..last_card.number,44,80,0)
  end
-	print("state: "..state,0,90,5)  
-  if state=="player1" then
-    print("your turn!",0,100,6)
+	if state=="player1" then
+  print("your turn!",0,100,6)
 	elseif state=="drewnewcard" then
-    print("new card: ",0,100,6)
-    print("\#"..hex[new_card.color+1]..new_card.number,40,100,0)
+  print("new card: ",0,100,6)
+  print("\#"..hex[new_card.color+1]..new_card.number,40,100,0)
 	elseif state=="discardednewcard" then
-    print("select a card to reveal",0,100,6)
+  print("select a card to reveal",0,100,6)
 	end
-  print(hint,0,110,6)
+ print(hint,0,110,6)
 end
 
 function select_card()
