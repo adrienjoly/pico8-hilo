@@ -21,19 +21,22 @@ end
 
 function _update()
  printh("state before: "..state)
+ if state=="endofgame" then
+  stop("game over")
+ end
  state=update_state()
- winning_player=check_hilos()
- if winning_player then
-  printh("player "..winning_player.." won!")
-  state="endofgame"
+ check_hilos()
+ if state=="endofgame" then
+  score1 = count_score(grids[1])
+  score2 = count_score(grids[2])
+  hint="player 1: "..score1.." player 2: "..score2
  end
  printh("state after: "..state)
 end
 
 function update_state()
  if state=="endofgame" then
-  hint="game over"
-  stop("game over")
+  return "endofgame"
  elseif state=="player1" then
   sel_x=-1
   sel_y=-1
@@ -98,12 +101,23 @@ function update_state()
  return state
 end
 
+function count_score(grid)
+ local score=0
+ for row in all(grid) do
+  for card in all(row) do
+   card.visible=true
+   score=score+card.number
+  end
+ end
+ return score
+end
+ 
 function check_hilos()
  for player=1,2 do
   local grid=grids[player]
   empty=check_hilos_for(grid)
   if empty then
-   return player
+   return
   end
  end
 end
