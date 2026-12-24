@@ -129,9 +129,9 @@ function check_hilos_for(grid)
    if are_same_color(col) then
     printh("found vertical hilo: "..col[1].color)
     dispose_cards(col)
-    deli(grid[1],x)
-    deli(grid[2],x)
-    deli(grid[3],x)
+    del(grid[1],col[1])
+    del(grid[2],col[2])
+    del(grid[3],col[3])
     return check_hilos_for(grid)
    end
   end
@@ -143,9 +143,9 @@ function check_hilos_for(grid)
   if are_same_color(diag) then
    printh("found diagonal hilo: "..diag[1].color)
    dispose_cards(diag)
-   deli(grid[1],1)
-   deli(grid[2],2)
-   deli(grid[3],3)
+   del(grid[1],diag[1])
+   del(grid[2],diag[2])
+   del(grid[3],diag[3])
    -- todo: allow vertical merge instead of horizontal
    return check_hilos_for(grid)
   end
@@ -154,9 +154,9 @@ function check_hilos_for(grid)
   if are_same_color(diag) then
    printh("found diagonal hilo: "..diag[1].color)
    dispose_cards(diag)
-   deli(grid[3],1)
-   deli(grid[2],2)
-   deli(grid[1],3)
+   del(grid[3],diag[1])
+   del(grid[2],diag[2])
+   del(grid[1],diag[3])
    -- todo: allow vertical merge instead of horizontal
    return check_hilos_for(grid)
   end
@@ -232,10 +232,12 @@ function _draw()
 end
 
 function select_card()
-	 if btnp(0) then sel_x=max(1,sel_x-1) end -- left
-	 if btnp(1) then sel_x=min(3,sel_x+1) end -- right
-	 if btnp(2) then sel_y=max(1,sel_y-1) end -- up
-	 if btnp(3) then sel_y=min(3,sel_y+1) end -- down
+  local last_row = #grids[1]
+  local last_col = #grids[1][1]
+	 if btnp(0) then sel_x=max(sel_x - 1, 1) end        -- left
+	 if btnp(1) then sel_x=min(sel_x + 1, last_col) end -- right
+	 if btnp(2) then sel_y=max(sel_y - 1, 1) end        -- up
+	 if btnp(3) then sel_y=min(sel_y + 1, last_row) end -- down
    return grids[1][sel_y][sel_x]
 end
 
@@ -252,8 +254,9 @@ function generate_random_deck()
  local randomized={}
  for i=1,nb_cards do
   local rnd_index=ceil(rnd(#all_cards))
-  add(randomized,all_cards[rnd_index])
-  deli(all_cards,rnd_index)
+  local card=all_cards[rnd_index]
+  add(randomized,card)
+  del(all_cards,card)
  end
  assert(#randomized==nb_cards)
  assert(#all_cards==0)
@@ -262,7 +265,7 @@ end
 
 function draw_from_deck()
  local card=deck[1]
- deli(deck,1)
+ del(deck,card)
  return card
 end
 
