@@ -91,7 +91,7 @@ function update_state()
   if not grid_card then
    return "endofgame"
   else
-   set_card_in(grids[2],new_card,sel_x,sel_y)
+   set_card_in(grids[2],new_card,grid_card.x,grid_card.y)
    return "player1"
   end
 	end
