@@ -21,6 +21,11 @@ end
 function _update()
  printh("state before: "..state)
  check_hilos()
+ update_state()
+ printh("state after: "..state)
+end
+
+function update_state()
  if state=="endofgame" then
   hint="game over"
   stop("game over")
@@ -85,7 +90,6 @@ function _update()
    state="player1"
   end
 	end
- printh("state after: "..state)
 end
 
 function check_hilos()
