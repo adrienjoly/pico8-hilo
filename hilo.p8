@@ -13,7 +13,7 @@ function _init()
  grids={generate_grid(),generate_grid()}
  state="player1"
  hint=""
- last_card=draw_from_deck() -- todo: on 1st turn, there is no last_card
+ last_card=nil
  new_card=nil
  sel_x=-1 -- set by select_card()
  sel_y=-1 -- set by select_card()
