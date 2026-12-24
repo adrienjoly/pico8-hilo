@@ -93,13 +93,10 @@ function check_hilos()
 end
  
 function check_hilos_for(grid)
- if #grid<3 and #grid[1]<3 then
-  return
- end
  -- check horizontal hilos
  if #grid[1]==3 then
   for row in all(grid) do
-   if is_hilo_row(row) then
+   if are_same_color(row) then
     dispose_cards(row)
     del(grid,row)
     return check_hilos_for(grid)
@@ -110,7 +107,7 @@ function check_hilos_for(grid)
  if #grid==3 then
   for x=1,3 do
    local col={grid[1][x],grid[2][x],grid[3][x]}
-   if is_hilo_row(col) then
+   if are_same_color(col) then
     dispose_cards(col)
     deli(grid[1],x)
     deli(grid[2],x)
@@ -123,7 +120,7 @@ function check_hilos_for(grid)
  if #grid==3 and #grid[1]==3 then
   -- 1. top-left to bottom-right
   local diag={grid[1][1],grid[2][2],grid[3][3]}
-  if is_hilo_row(diag) then
+  if are_same_color(diag) then
    dispose_cards(diag)
    deli(grid[1],1)
    deli(grid[2],2)
@@ -133,7 +130,7 @@ function check_hilos_for(grid)
   end
   -- 2. bottom-left to top-right
   diag={grid[3][1],grid[2][2],grid[1][3]}
-  if is_hilo_row(diag) then
+  if are_same_color(diag) then
    dispose_cards(diag)
    deli(grid[3],1)
    deli(grid[2],2)
@@ -144,14 +141,16 @@ function check_hilos_for(grid)
 end
 
 function dispose_cards(cards)
+ assert(#cards==3)
  local sorted_cards=sort_asc(cards)
  set_last_card(sorted_cards[1])
  add(deck,sorted_cards[2])
  add(deck,sorted_cards[3])
 end
 
-function is_hilo_row(row)
- return #row==3 and row[1].color == row[2].color == row[3].color
+function are_same_color(row)
+ assert(#row==3)
+ return row[1].color == row[2].color == row[3].color
 end
 
 function set_card_in(grid,card,x,y)
