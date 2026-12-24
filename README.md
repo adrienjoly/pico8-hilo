@@ -22,19 +22,20 @@ stateDiagram-v2
     EndOfGame --> [*]
 ```
 
-## Development
+## Development workflow
 
-- You can develop with VSCode. Install [that extension](https://marketplace.visualstudio.com/items?itemName=PollywogGames.pico8-ls) for syntax highlighting in p8 files.
-- In PICO-8, use the FOLDER command to find out from which directory the p8 files are loaded. (usually: `"$HOME/Library/Application Support/pico-8/carts"`)
-- After cloning this repo, you can create a symbolic link in that directory:
-    ```sh
-    $ ln -sfv "$PWD/hilo.p8" "$HOME/Library/Application Support/pico-8/carts"
-    ```
-- Or run the cloned file directly in PICO-8, using that command:
+After cloning this repository locally:
+
+- You use VSCode with [that extension](https://marketplace.visualstudio.com/items?itemName=PollywogGames.pico8-ls) for syntax highlighting in p8 files.
+- Start the game with PICO-8 using that command to see `printh` logs in stdout:
     ```sh
     $ /Applications/PICO-8.app/Contents/MacOS/pico8 -root_path "$PWD" -run "$PWD/hilo.p8"
     ```
-- While testing the game in PICO-8, press CTRL-R to reload it after making changes.
+- After making changes, press CTRL-R in PICO-8 to reload/restart it.
+- If you want the game to show up with your other carts, you can create a symbolic link in PICO-8's `carts` directory (use the `FOLDER` command to find it):
+    ```sh
+    $ ln -sfv "$PWD/hilo.p8" "$HOME/Library/Application Support/pico-8/carts"
+    ```
 
 ## Reference documentation
 

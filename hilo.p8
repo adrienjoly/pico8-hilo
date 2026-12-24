@@ -12,14 +12,14 @@ function _init()
  grids={generate_grid(),generate_grid()}
  state="player1"
  hint=""
- last_card=draw_from_deck()
+ last_card=draw_from_deck() -- todo: on 1st turn, there is no last_card
  new_card=nil
  sel_x=1
  sel_y=1
 end
 
 function _update()
- print("state before: "..state)
+ printh("state before: "..state)
  check_hilos()
  if state=="player1" then
   -- pick new card or last card
@@ -85,7 +85,7 @@ function _update()
    state="player1"
   end
 	end
- print("state after: "..state)
+ printh("state after: "..state)
 end
 
 function check_hilos()
