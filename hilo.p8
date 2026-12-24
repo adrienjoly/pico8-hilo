@@ -23,6 +23,11 @@ function _update()
  check_hilos()
  if state=="player1" then
   -- pick new card or last card
+  if last_card then
+    hint="draw new card: ❎, use last: 🅾️"
+  else
+    hint="draw new card: ❎"
+  end
   if btnp(❎) then
    state="drewnewcard"
    new_card=draw_from_deck()
@@ -31,6 +36,7 @@ function _update()
   end
  elseif state=="drewnewcard" then
 	 assert(new_card)
+   hint="select: ⬅️➡️⬆️⬇️🅾️, discard: ❎"
 	 -- select card in grid, to replace
 	 selection_in_grid()
 	 local selected_card=grids[1][sel_y][sel_x]
@@ -45,6 +51,7 @@ function _update()
 	 end
 	elseif state=="discardednewcard" then
 	 assert(not new_card)
+   hint="select: ⬅️➡️⬆️⬇️🅾️"
 	 -- select card in grid, to reveal
 	 selection_in_grid()
 	 local selected_card=grids[1][sel_y][sel_x]
@@ -54,6 +61,7 @@ function _update()
 	 end	
  elseif state=="selectedlastcard" then
 	 assert(last_card)
+   hint="select: ⬅️➡️⬆️⬇️🅾️, cancel: ❎"
 	 -- select card in grid, to replace
 	 selection_in_grid()
 	 local selected_card=grids[1][sel_y][sel_x]
@@ -192,22 +200,7 @@ function _draw()
 	elseif state=="discardednewcard" then
     print("select a card to reveal",0,100,6)
 	end
-
-	if state=="player1" then
-	 if last_card then
-	  hint="draw new card: ❎, use last: 🅾️"
-	 else
-	  hint="draw new card: ❎"
-	 end
-	elseif state=="drewnewcard" then
-	 hint="select: ⬅️➡️⬆️⬇️🅾️, discard: ❎"
-	elseif state=="discardednewcard" then
-	 hint="select: ⬅️➡️⬆️⬇️🅾️"
-	elseif state=="selectedlastcard" then
-	 hint="select: ⬅️➡️⬆️⬇️🅾️, cancel: ❎"
-	end
   print(hint,0,110,6)
-
 end
 
 function selection_in_grid()
