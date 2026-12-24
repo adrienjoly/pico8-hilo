@@ -14,8 +14,8 @@ function _init()
  hint=""
  last_card=draw_from_deck() -- todo: on 1st turn, there is no last_card
  new_card=nil
- sel_x=1
- sel_y=1
+ sel_x=1 -- set by update_selected_card()
+ sel_y=1 -- set by update_selected_card()
 end
 
 function _update()
@@ -38,7 +38,7 @@ function _update()
 	 assert(new_card)
    hint="select: ⬅️➡️⬆️⬇️❎, discard: 🅾️"
 	 -- select card in grid, to replace
-	 selection_in_grid()
+	 update_selected_card() -- updates sel_x, sel_y
 	 local selected_card=grids[1][sel_y][sel_x]
 	 if btnp(❎) then
 	  set_card_in(grids[1],new_card,sel_x,sel_y)
@@ -53,7 +53,7 @@ function _update()
 	 assert(not new_card)
    hint="select: ⬅️➡️⬆️⬇️❎"
 	 -- select card in grid, to reveal
-	 selection_in_grid()
+	 update_selected_card() -- updates sel_x, sel_y
 	 local selected_card=grids[1][sel_y][sel_x]
 	 if btnp(❎) and not selected_card.visible then
 	  selected_card.visible=true
@@ -63,7 +63,7 @@ function _update()
 	 assert(last_card)
    hint="select: ⬅️➡️⬆️⬇️❎, cancel: 🅾️"
 	 -- select card in grid, to replace
-	 selection_in_grid()
+	 update_selected_card() -- updates sel_x, sel_y
 	 local selected_card=grids[1][sel_y][sel_x]
 	 if btnp(🅾️) then
 	  state="player1"
@@ -203,7 +203,7 @@ function _draw()
   print(hint,0,110,6)
 end
 
-function selection_in_grid()
+function update_selected_card()
 	 if btnp(0) then sel_x=max(1,sel_x-1) end -- left
 	 if btnp(1) then sel_x=min(3,sel_x+1) end -- right
 	 if btnp(2) then sel_y=max(1,sel_y-1) end -- up
