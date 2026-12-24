@@ -20,8 +20,8 @@ end
 
 function _update()
  printh("state before: "..state)
- check_hilos()
  state=update_state()
+ check_hilos()
  printh("state after: "..state)
 end
 
@@ -161,9 +161,18 @@ function dispose_cards(cards)
  add(deck,sorted_cards[3])
 end
 
+function sort_asc(cards)
+ assert(#cards==3)
+ local a,b,c=cards[1],cards[2],cards[3]
+ if a.number>b.number then a,b=b,a end
+ if b.number>c.number then b,c=c,b end
+ if a.number>b.number then a,b=b,a end
+ return {a,b,c}
+end
+
 function are_same_color(row)
  assert(#row==3)
- return row[1].color == row[2].color == row[3].color
+ return row[1].visible and row[2].visible and row[3].visible and row[1].color == row[2].color and row[2].color == row[3].color
 end
 
 function set_card_in(grid,card,x,y)
