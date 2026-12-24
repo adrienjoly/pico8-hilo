@@ -36,38 +36,38 @@ function _update()
   end
  elseif state=="drewnewcard" then
 	 assert(new_card)
-   hint="select: ⬅️➡️⬆️⬇️🅾️, discard: ❎"
+   hint="select: ⬅️➡️⬆️⬇️❎, discard: 🅾️"
 	 -- select card in grid, to replace
 	 selection_in_grid()
 	 local selected_card=grids[1][sel_y][sel_x]
-	 if btnp(🅾️) then
+	 if btnp(❎) then
 	  set_card_in(grids[1],new_card,sel_x,sel_y)
 	  new_card=nil
 	  state="player2"
-	 elseif btnp(❎) then
+	 elseif btnp(🅾️) then
 	  set_last_card(new_card)
 	  new_card=nil
 	  state="discardednewcard"
 	 end
 	elseif state=="discardednewcard" then
 	 assert(not new_card)
-   hint="select: ⬅️➡️⬆️⬇️🅾️"
+   hint="select: ⬅️➡️⬆️⬇️❎"
 	 -- select card in grid, to reveal
 	 selection_in_grid()
 	 local selected_card=grids[1][sel_y][sel_x]
-	 if btnp(🅾️) and not selected_card.visible then
+	 if btnp(❎) and not selected_card.visible then
 	  selected_card.visible=true
 	  state="player2"
 	 end	
  elseif state=="selectedlastcard" then
 	 assert(last_card)
-   hint="select: ⬅️➡️⬆️⬇️🅾️, cancel: ❎"
+   hint="select: ⬅️➡️⬆️⬇️❎, cancel: 🅾️"
 	 -- select card in grid, to replace
 	 selection_in_grid()
 	 local selected_card=grids[1][sel_y][sel_x]
-	 if btnp(❎) then
+	 if btnp(🅾️) then
 	  state="player1"
-	 elseif btnp(🅾️) then
+	 elseif btnp(❎) then
 	  set_card_in(grids[1],last_card,sel_x,sel_y)
 	  state="player2"
 	 end
