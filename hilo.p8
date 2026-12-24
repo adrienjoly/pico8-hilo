@@ -1,3 +1,8 @@
+pico-8 cartridge // http://www.pico-8.com
+version 30
+
+__lua__
+
 -- github.com/adrienjoly/pico8-hilo
 colors={10,11,3,13,9,8,14,2}
 numbers={-1,0,1,2,3,4,5,6,7,8,9,10,11}
