@@ -21,7 +21,11 @@ end
 function _update()
  printh("state before: "..state)
  state=update_state()
- check_hilos()
+ winning_player=check_hilos()
+ if winning_player then
+  printh("player "..winning_player.." won!")
+  state="endofgame"
+ end
  printh("state after: "..state)
 end
 
@@ -96,11 +100,17 @@ end
 function check_hilos()
  for player=1,2 do
   local grid=grids[player]
-  check_hilos_for(grid)
+  empty=check_hilos_for(grid)
+  if empty then
+   return player
+  end
  end
 end
  
 function check_hilos_for(grid)
+ if #grid==0 or #grid[1]==0 then
+  return true -- grid is empty
+ end
  -- check horizontal hilos
  if #grid[1]==3 then
   for row in all(grid) do
