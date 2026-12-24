@@ -201,8 +201,8 @@ function set_last_card(card)
 end
 
 function pick_first_hidden(grid)
- for y=1,3 do
-  for x=1,3 do
+ for y=1,#grid do
+  for x=1,#grid[1] do
    local candidate=grid[y][x]
    if not candidate.visible then
     return {x=x,y=y,color=candidate.color,number=candidate.number}
