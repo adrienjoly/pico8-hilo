@@ -18,26 +18,33 @@ function _init()
  sel_x=-1 -- set by select_card()
  sel_y=-1 -- set by select_card()
  last_turn=false
+ scores=nil
 end
 
 function _update()
- printh("state before: "..state)
- if state=="endofgame" then
-  stop("game over")
- end
  state=update_state()
  check_hilos()
  last_turn=is_fully_revealed(grids[1]) or is_fully_revealed(grids[2])
- if state=="endofgame" then
-  score1 = count_score(grids[1])
-  score2 = count_score(grids[2])
-  hint="player 1: "..score1.." player 2: "..score2
- end
- printh("state after: "..state)
 end
 
 function update_state()
  if state=="endofgame" then
+  local score1 = count_score(grids[1])
+  local score2 = count_score(grids[2])
+  scores="player 1: "..score1.." player 2: "..score2
+  if score1<score2 then
+   hint="you win! new: ❎, quit: 🅾️"
+  elseif score1>score2 then
+   hint="you lose! new: ❎, quit: 🅾️"
+  else
+   hint="tie! new: ❎, quit: 🅾️"
+  end
+  if btnp(❎) then
+   _init()
+   return "player1"
+  elseif btnp(🅾️) then
+   stop("bye bye!")
+  end
   return "endofgame"
  elseif state=="player1" then
   sel_x=-1
@@ -252,7 +259,9 @@ function _draw()
  cls(0)
 	render_grid(1, sel_x, sel_y, state!="player2")
 	render_grid(2, -1, -1, state=="player2")
-	if last_card then
+	if scores then
+  print(scores,0,84,5)
+ elseif last_card then
 	 print("last card: ",0,84,5)
 	 print("\#"..hex[last_card.color+1]..last_card.number,44,84,0)
  end
