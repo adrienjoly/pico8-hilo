@@ -228,8 +228,8 @@ end
 
 function _draw()
  cls(0)
-	render_grid(1,sel_x,sel_y)
-	render_grid(2,-1,-1)
+	render_grid(1, sel_x, sel_y, state!="player2")
+	render_grid(2, -1, -1, state=="player2")
 	if last_card then
 	 print("last card: ",0,80,5)
 	 print("\#"..hex[last_card.color+1]..last_card.number,44,80,0)
@@ -308,14 +308,18 @@ function generate_grid()
  return grid
 end
 
-function render_grid(player,sel_x,sel_y)
+function render_grid(player, sel_x, sel_y, is_active)
+ player_color = 6
+ if not is_active then
+  player_color = 5
+ end
  local grid=grids[player]
  local start_x=(player-1)*127/2
- print("player "..player,start_x+2,(127/2)+4,6)
+ print("player "..player,start_x+2,(127/2)+4,player_color)
  local card_width=10
  local card_height=15
  local margin=5
- rect(start_x,0,start_x+(127-margin*6)/2-1,127/2-1,6)
+ rect(start_x,0,start_x+(127-margin*6)/2-1,127/2-1,player_color)
  for y=1,#grid do
   for x=1,#grid[1] do
    local gx=start_x+margin+(x-1)*(card_width+margin)
