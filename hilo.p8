@@ -17,6 +17,7 @@ function _init()
  new_card=nil
  sel_x=-1 -- set by select_card()
  sel_y=-1 -- set by select_card()
+ last_turn=false
 end
 
 function _update()
@@ -26,6 +27,7 @@ function _update()
  end
  state=update_state()
  check_hilos()
+ last_turn=is_fully_revealed(grids[1]) or is_fully_revealed(grids[2])
  if state=="endofgame" then
   score1 = count_score(grids[1])
   score2 = count_score(grids[2])
@@ -60,7 +62,7 @@ function update_state()
 	 if btnp(❎) then
 	  set_card_in(grids[1],new_card,sel_x,sel_y)
 	  new_card=nil
-	  return "player2"
+   return unless_last_turn("player2")
 	 elseif btnp(🅾️) then
 	  set_last_card(new_card)
 	  new_card=nil
@@ -73,7 +75,7 @@ function update_state()
 	 local selected_card=select_card() -- updates sel_x, sel_y
 	 if btnp(❎) and not selected_card.visible then
 	  selected_card.visible=true
-	  return "player2"
+   return unless_last_turn("player2")
 	 end	
  elseif state=="selectedlastcard" then
 	 assert(last_card)
@@ -84,7 +86,7 @@ function update_state()
 	  return "player1"
 	 elseif btnp(❎) then
 	  set_card_in(grids[1],last_card,sel_x,sel_y)
-	  return "player2"
+	  return unless_last_turn("player2")
 	 end
 	elseif state=="player2" then
 	 -- computer/ai's turn
@@ -95,12 +97,32 @@ function update_state()
    return "endofgame"
   else
    set_card_in(grids[2],new_card,grid_card.x,grid_card.y)
-   return "player1"
+   return unless_last_turn("player1")
   end
 	end
  return state
 end
 
+function unless_last_turn(new_state)
+ if last_turn then
+  return "endofgame"
+ else
+  return new_state
+ end
+end
+
+function is_fully_revealed(grid)
+ local hidden=0
+ for row in all(grid) do
+  for card in all(row) do
+   if not card.visible then
+    hidden=hidden+1
+   end
+  end
+ end
+ return hidden==0
+end
+ 
 function count_score(grid)
  local score=0
  for row in all(grid) do
