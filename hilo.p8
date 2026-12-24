@@ -21,7 +21,7 @@ end
 function _update()
  printh("state before: "..state)
  check_hilos()
- update_state()
+ state=update_state()
  printh("state after: "..state)
 end
 
@@ -37,10 +37,10 @@ function update_state()
     hint="draw new card: ❎"
   end
   if btnp(❎) then
-   state="drewnewcard"
    new_card=draw_from_deck()
+   return "drewnewcard"
   elseif btnp(🅾️) and last_card then
-   state="selectedlastcard"
+   return "selectedlastcard"
   end
  elseif state=="drewnewcard" then
 	 assert(new_card)
@@ -50,11 +50,11 @@ function update_state()
 	 if btnp(❎) then
 	  set_card_in(grids[1],new_card,sel_x,sel_y)
 	  new_card=nil
-	  state="player2"
+	  return "player2"
 	 elseif btnp(🅾️) then
 	  set_last_card(new_card)
 	  new_card=nil
-	  state="discardednewcard"
+	  return "discardednewcard"
 	 end
 	elseif state=="discardednewcard" then
 	 assert(not new_card)
@@ -63,7 +63,7 @@ function update_state()
 	 local selected_card=select_card() -- updates sel_x, sel_y
 	 if btnp(❎) and not selected_card.visible then
 	  selected_card.visible=true
-	  state="player2"
+	  return "player2"
 	 end	
  elseif state=="selectedlastcard" then
 	 assert(last_card)
@@ -71,10 +71,10 @@ function update_state()
 	 -- select card in grid, to replace
 	 select_card() -- updates sel_x, sel_y
 	 if btnp(🅾️) then
-	  state="player1"
+	  return "player1"
 	 elseif btnp(❎) then
 	  set_card_in(grids[1],last_card,sel_x,sel_y)
-	  state="player2"
+	  return "player2"
 	 end
 	elseif state=="player2" then
 	 -- computer/ai's turn
@@ -84,12 +84,13 @@ function update_state()
 	 -- d2. replace first card in grid
 	 local grid_card=pick_first_hidden(grids[2])
   if not grid_card then
-   state="endofgame"
+   return "endofgame"
   else
    set_card_in(grids[2],new_card,sel_x,sel_y)
-   state="player1"
+   return "player1"
   end
 	end
+ return state
 end
 
 function check_hilos()
