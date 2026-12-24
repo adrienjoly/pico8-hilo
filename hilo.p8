@@ -38,7 +38,7 @@ function _update()
 	 assert(new_card)
    hint="select: ⬅️➡️⬆️⬇️❎, discard: 🅾️"
 	 -- select card in grid, to replace
-	 local selected_card=select_card() -- updates sel_x, sel_y
+	 select_card() -- updates sel_x, sel_y
 	 if btnp(❎) then
 	  set_card_in(grids[1],new_card,sel_x,sel_y)
 	  new_card=nil
@@ -61,7 +61,7 @@ function _update()
 	 assert(last_card)
    hint="select: ⬅️➡️⬆️⬇️❎, cancel: 🅾️"
 	 -- select card in grid, to replace
-	 local selected_card=select_card() -- updates sel_x, sel_y
+	 select_card() -- updates sel_x, sel_y
 	 if btnp(🅾️) then
 	  state="player1"
 	 elseif btnp(❎) then
