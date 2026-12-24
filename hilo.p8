@@ -1,6 +1,5 @@
 pico-8 cartridge // http://www.pico-8.com
-version 30
-
+version 42
 __lua__
 
 -- github.com/adrienjoly/pico8-hilo
